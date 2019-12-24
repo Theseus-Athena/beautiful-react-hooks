@@ -1,10 +1,14 @@
 import React from 'react';
-import { render, cleanup } from '@testing-library/react';
-import { renderHook } from '@testing-library/react-hooks';
+import { render, cleanup as cleanupReact } from '@testing-library/react';
+import { cleanup as cleanupHooks, renderHook } from '@testing-library/react-hooks';
 import useOnMount from './useOnMount';
 
 describe('useOnMount', () => {
-  beforeEach(cleanup);
+  beforeEach(() => {
+    cleanupHooks();
+    cleanupReact();
+    sinon.restore();
+  });
 
   it('should be an arrow function', () => {
     expect(useOnMount).to.be.a('function');
