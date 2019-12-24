@@ -1,8 +1,16 @@
-import { renderHook, cleanup } from '@testing-library/react-hooks';
+import React from 'react';
+import { renderHook, cleanup as cleanupHooks } from '@testing-library/react-hooks';
+import { render, cleanup as cleanupReact } from '@testing-library/react';
 import useDebouncedCallback from './useDebouncedCallback';
+import promiseDelay from '../test/utils/promiseDelay';
+
 
 describe('useDebouncedCallback', () => {
-  beforeEach(cleanup);
+  beforeEach(() => {
+    cleanupReact();
+    cleanupHooks();
+    sinon.restore();
+  });
 
   it('should be an arrow function', () => {
     expect(useDebouncedCallback).to.be.a('function');
@@ -16,10 +24,29 @@ describe('useDebouncedCallback', () => {
     expect(result.current).to.be.a('function');
   });
 
-  it('should return a debounced function', () => {
-    const { result } = renderHook(() => useDebouncedCallback(() => null, 1000));
+  it('should return a debounced function', async () => {
+    const spy = sinon.spy();
 
-    expect(result.current.cancel).to.be.a('function');
-    expect(result.current.flush).to.be.a('function');
+    const TestComponent = () => {
+      const debouncedCallback = useDebouncedCallback(() => {
+        spy();
+      }, 250);
+
+      React.useEffect(() => {
+        debouncedCallback();
+        debouncedCallback();
+        debouncedCallback();
+        debouncedCallback();
+      }, []);
+
+      return <div />;
+    };
+
+    render(<TestComponent />);
+
+    await promiseDelay(300);
+
+    expect(spy.called).to.be.true;
+    expect(spy.callCount).to.equal(1);
   });
 });
