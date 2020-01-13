@@ -7,7 +7,7 @@ exports["default"] = void 0;
 
 var _react = require("react");
 
-var _useCallbackRef3 = _interopRequireDefault(require("./useCallbackRef"));
+var _createHandlerSetter3 = _interopRequireDefault(require("./utils/createHandlerSetter"));
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { "default": obj }; }
 
@@ -35,16 +35,18 @@ var useGlobalEvent = function useGlobalEvent(eventName) {
   var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : defaultOptions;
   var fn = arguments.length > 2 ? arguments[2] : undefined;
 
-  var _useCallbackRef = (0, _useCallbackRef3["default"])(fn),
-      _useCallbackRef2 = _slicedToArray(_useCallbackRef, 2),
-      callbackRef = _useCallbackRef2[0],
-      setCallbackRef = _useCallbackRef2[1];
+  var _createHandlerSetter = (0, _createHandlerSetter3["default"])(fn),
+      _createHandlerSetter2 = _slicedToArray(_createHandlerSetter, 2),
+      callbackRef = _createHandlerSetter2[0],
+      setCallbackRef = _createHandlerSetter2[1];
 
   var opts = _objectSpread({}, defaultOptions, {}, options || {});
 
   (0, _react.useEffect)(function () {
-    var cb = function cb() {
-      return callbackRef.current.apply(callbackRef, arguments);
+    var cb = function cb(event) {
+      if (callbackRef.current) {
+        callbackRef.current(event);
+      }
     };
 
     if (callbackRef.current && eventName) {
