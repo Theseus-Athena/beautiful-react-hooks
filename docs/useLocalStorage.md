@@ -1,10 +1,10 @@
 # useLocalStorage
 
-A hook for storing data. Uses the [Local Storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) to store values.
+A hook for storing values into [Local Storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
 
 ### 💡 Why?
 
-- Quick and alternative way to reading/storing data.
+- A quick way to use the `localStorage` in your React components.
 
 ### Basic Usage:
 
@@ -38,8 +38,8 @@ const NotificationBadgeExample = ({ notifications }) => {
 
 #### ✅ When to use
  
-- When you need to get/save data from and to the local storage
+- When you need to get/set values from and to the `localStorage` 
 
 #### 🛑 When not to use
 
-- Do not use this hook as a state manager, the localStorage is meant to be used for small pieces of data
+- Do not use this hook as a state manager, the `localStorage` is meant to be used for small pieces of data

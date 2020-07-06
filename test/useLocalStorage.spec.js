@@ -20,7 +20,9 @@ describe('useLocalStorage', () => {
   it('should return null when no default value defined', () => {
     const { result, rerender } = renderHook(() => useLocalStorage('storageKey_1'));
     const [value] = result.current;
+
     rerender();
+
     expect(value).to.equal(null);
   });
 
@@ -28,12 +30,13 @@ describe('useLocalStorage', () => {
   it('should return default value', () => {
     const { result, rerender } = renderHook(() => useLocalStorage('storageKey_2', 100));
     const [value] = result.current;
+
     rerender();
 
     expect(value).to.equal(100);
   });
 
-  it('should store and return new value', () => {
+  it('should store and return new values', () => {
     const TestComponent = (props) => {
       // eslint-disable-next-line react/prop-types
       const { newValue } = props;
